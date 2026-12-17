@@ -76,7 +76,7 @@ def scorecard(store_url, items):
 def main():
     client = ApifyClient(TOKEN)
     run = client.actor("rel8ble/alibaba-supplier-store-scraper").call(run_input=RUN_INPUT)
-    rows = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    rows = list(client.dataset(run.default_dataset_id).iterate_items())
     print(f"{len(rows)} products")
 
     with open("supplier_catalog.csv", "w", newline="", encoding="utf-8") as f:

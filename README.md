@@ -43,7 +43,7 @@ run = client.actor("rel8ble/alibaba-supplier-store-scraper").call(run_input={
     "maxProductsPerStore": 60,
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["supplierName"][:30], p["storeCategory"], p["priceText"], "MOQ", p["moq"], "sold", p["soldLast180Days"])
 ```
 
